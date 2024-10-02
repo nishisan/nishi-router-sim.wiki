@@ -51,3 +51,28 @@ ge0/0/0/3       ADMIN_UP        OPER_DOWN       DA:EC:64:4A:05:26
 ge0/0/0/4       ADMIN_UP        OPER_DOWN       4C:95:2A:3A:00:82                                
 ------------------------------------------------------------------------------------
 ```
+
+### Injetando Rotas no Roteador
+Para injetar rotas no roteador o que precisavmos fazer é utilizar o método addRouteEntry();
+O método pede os seguintes parâmetros:
+
+| Parametro | Tipo | Descrição                                                                                                           |
+|-----------|------|---------------------------------------------------------------------------------------------------------------------|
+| dst | String | Bloco rede ipv4 de destino. 0.0.0.0/0 para Default GW                                                               |
+| nextHop | String | Endereço  ipv4 do NextHop, se for null, a interface é obrigatória.                                                  |
+| src | String | Endereço  ipv4 do ip a ser usado como source.Se omitido considera o ip da interface                                 |
+| dev | NRouterInterface | A interface de rede que será usada para o nexthop, pode ser obtida através do nome pelo método getInterfaceByName() |
+
+Exemplo de uso tabela de roteamento, assumindo que router1 é uma instância de NRouter:
+```java
+        //
+        // Exemplo abaixo adiciona a rota padrão por 192.168.0.254 através da interface ge0/0/0/1
+        //
+        router1.addRouteEntry("0.0.0.0", "192.168.0.254", "192.168.0.1", router1.getInterfaceByName("ge0/0/0/1")); // Default GW
+        
+        //
+        // Este exemplo adiciona uma rota especifica para destino 192.168.8.1/32 pelo GW: 192.168.3.254
+        //
+        router1.addRouteEntry("192.168.8.1/32", "192.168.3.254");
+```
+
