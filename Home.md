@@ -65,14 +65,14 @@ O método pede os seguintes parâmetros:
 
 Exemplo de uso tabela de roteamento, assumindo que router1 é uma instância de NRouter:
 ```java
-        //
-        // Exemplo abaixo adiciona a rota padrão por 192.168.0.254 através da interface ge0/0/0/1
-        //
-        router1.addRouteEntry("0.0.0.0", "192.168.0.254", "192.168.0.1", router1.getInterfaceByName("ge0/0/0/1")); // Default GW
-        
-        //
-        // Este exemplo adiciona uma rota especifica para destino 192.168.8.1/32 pelo GW: 192.168.3.254
-        //
-        router1.addRouteEntry("192.168.8.1/32", "192.168.3.254");
+//
+// Exemplo abaixo adiciona a rota padrão por 192.168.0.254 através da interface ge0/0/0/1
+//
+router1.addRouteEntry("0.0.0.0", "192.168.0.254", "192.168.0.1", router1.getInterfaceByName("ge0/0/0/1")); // Default GW
+
+//
+// Este exemplo adiciona uma rota especifica para destino 192.168.8.1/32 pelo GW: 192.168.3.254
+//
+router1.addRouteEntry("192.168.8.1/32", "192.168.3.254");
 ```
 
